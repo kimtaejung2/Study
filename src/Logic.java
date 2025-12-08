@@ -73,21 +73,49 @@
 //                    <? extends B>: B와 B의 자식 클래스인 객체만 가능
 //                    <? super B>: B와 B의 부모 클래스인 객체만 가능
 //
-//    컬렉션 프레임 워크 -
-//                      -
-//                      -
-//                      -
-//                      -
-//                      -
-//                      -
-//                      -
-//
-//
-//
-//
-//
-//
-//
+//    컬렉션 프레임 워크 - 여러 개의 데이터 묶음 자료를 효과적으로 처리하기 위해 구조화된 클래스 또는 인터페이스의 모음.
+//                      - asList(): List<E> 참조 변수 = Arrays.asList(index1, ...);
+//                          - 컬렉션 객체인데도 저장 공간 크기가 정적임, 배열을 List<E>로 래핑만 해놓은 것.
+//                      - List<E>: 배열과 비슷하지만 저장 공간 크기가 동적임, 기본 공간은 10.
+//                          - ArrayList<E>: List<E> 참조 변수 = new ArrayList<E>(size);
+//                          - Vector<E>: List<E> 참조 변수 = new Vector<E>(size);
+//                          - LinkedList<E>: List<E> 참조 변수 = new LinkedList<E>(size);
+//                          - 주요 메서드: add(E element), add(int index, E element), set(int index, E element), remove(int index),
+//                                       remove(Object o), clear(), size(), toArray()
+//                          - 사용 시점: ArrayList -> 데이터 접근이 많고 삽입/삭제가 적을 때.
+//                                      Vector -> 멀티스레드 환경에서 동기화가 필요할 때
+//                                       LinkedList -> 삽입/삭제가 빈번할 때.
+//                      - Set<E>: 동일한 타입의 묶음이지만 인덱스 정보를 포함하고 있지 않기 때문에 중복된 데이터의 저장이 허용되지 않는다.
+//                          - HashSet<E>: Set<E> 참조 변수 = new HashSet<E>();
+//                          - LinkedHashSet<E>: Set<E> 참조 변수 = new LinkedHashSet<E>();
+//                          - TreeSet<E>: Set<E> 참조 변수 = new TreeSet<E>(); TreeSet<E> 참조 변수 = new TreeSet<>();로 선언하면 더 많은 메서드 사용이 가능.
+//                              - 주요 메서드: first(), last(), lower(E element), higher(E element), floor(E element),
+//                                            ceiling(E element), pollFirst(), pollLast(), headSet(E toElement),
+//                                             headSet(E toElement, boolean inclusive), tailSet(E fromElement), descendingSet()
+//                          - 주요 메서드: add(E element), remove(Object o), clear(), isEmpty(), contains(Object o), size(),
+//                                       iterator(), toArray()
+//                          - Iterator<E> 참조 변수 = 참조 변수(Set).iterator(); -> set안에 데이터를 추출하는 객체 생성.
+//                          - 사용 시점: HashSet -> 순서 상관 없이 성능이 중요할 때.
+//                                      LinkedHashSet -> 삽입된 순서를 유지하며 성능이 중요할 때.
+//                                       TreeSet -> 정렬된 상태 유지가 필요할 때.(기본 오름차순)
+//                      - Map<K, V>: Key와 Value를 한 쌍으로 데이터를 저장하는 것. Key는 중복이 안 되지만 Value는 가능.
+//                          - HashMap
+//                          - LinkedHashMap
+//                          - HashTable
+//                          - TreeMap
+//                          - 주요 메서드: put(K key, V value), replace(K key, V value), get(Object key), containsKey(Object key),
+//                                       containsValue(Object value), keySet(), entrySet(), size(), remove(Object key), remove(Object key, Object value)
+//                          - 사용 시점: HashMap -> 순서 상관 없이 성능이 중요할 때.
+//                                      LinkedHashMap -> 삽인된 순서를 유지하며 성능이 중요할 때.
+//                                       HashTable -> 멀티스테드 환경에서 동기화가 필요할 때.
+//                                        TreeMap -> 정렬된 키가 필요할 때.
+//                      - Stack<E>: LIFO(last in first out), 즉 후입선출의 자료구조를 구현한 컬렉션
+//                          - 주요 메서드: push(E item), peek(), search(Object o), pop(), empty()
+//                      - Queue<E>: FIFO(first in first out), stack과 반대로 선입선출의 자료구조.
+//                          - 주요 메서드: add(E item), element(), remove() -> 예외 처리 기능 미포함
+//                                       offer(E item), peek(), poll() -> 예외 처리 기능 포함
+//                          - 예외 처리 기능 미포함 메서드를 사용하면 NoSuchElementException 발생시 프로그램이 강제 종료 되기 때문에,
+//                            예외 처리 기능을 가진 메서드를 사용하여 null을 반환하면 안전함.
 
 
 class MyData {
