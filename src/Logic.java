@@ -116,7 +116,7 @@
 //                                       offer(E item), peek(), poll() -> 예외 처리 기능 포함
 //                          - 예외 처리 기능 미포함 메서드를 사용하면 NoSuchElementException 발생시 프로그램이 강제 종료 되기 때문에,
 //                            예외 처리 기능을 가진 메서드를 사용하여 null을 반환하면 안전함.
-
+//    입출력 생략.
 
 class MyData {
     boolean flag = false;
